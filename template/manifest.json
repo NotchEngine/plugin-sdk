@@ -1,0 +1,29 @@
+{
+  "id": "dev.example.activity",
+  "name": "Activity",
+  "version": 1,
+  "api": 1,
+  "symbol": "waveform",
+  "repository": "example/activity",
+  "ownerID": 1,
+  "repositoryID": 1,
+  "permissions": {
+    "system": [
+      "power"
+    ]
+  },
+  "settings": [
+    {
+      "id": "display",
+      "title": "Display",
+      "controls": [
+        {
+          "type": "toggle",
+          "label": "Show battery",
+          "bind": "show-battery",
+          "defaultValue": true
+        }
+      ]
+    }
+  ]
+}

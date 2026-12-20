@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafafa">
+<meta name="description" content="Browse {{owner}} plugins, review permissions and copy the repository URL to install pages in NotchEngine for macOS.">
+<title>{{owner}} plugins for NotchEngine</title>
+<style>
+:root{color-scheme:light;--ink:#17181c;--dim:#555863;--line:#e2e3e7;--accent:#5746ce}
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a,button,summary{touch-action:manipulation;cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:#6459fd20}
+a:hover,summary:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #7267ea;outline-offset:4px}
+.skip{position:absolute;left:1em;top:-8em;padding:.5em;background:white}
+.skip:focus{top:1em}
+header,main,footer{max-width:1104px;padding-inline:32px;margin:auto}
+header,nav,.brand,.heading,.links,footer,.title,button,.address{display:flex;align-items:center}
+header,footer,.title,.links{justify-content:space-between}
+header{height:78px}
+nav{gap:26px;font-size:14px;font-weight:500}
+.brand{gap:10px;font-size:18px;font-weight:650;letter-spacing:-.65px}
+.logo{width:35px;height:23px;background:#111;border-radius:5px 5px 11px 11px;position:relative;box-shadow:inset 0 1px 3px #ffffff45,0 2px 3px #0001}
+.logo:before,.logo:after{content:"";position:absolute;width:5px;height:5px;left:15px;top:6px;border-radius:50%;background:#43444a}
+.logo:after{inset:auto 6px 5px auto;width:4px;height:4px;background:#65dc98}
+.hero{display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:42px;padding:51px 0 48px;border-top:1px solid var(--line)}
+h1,h2,p{margin:0;overflow-wrap:anywhere;text-wrap:pretty}
+h1{font-size:clamp(40px,4.4vw,55px);letter-spacing:-.055em;line-height:1.08;font-weight:680;text-wrap:balance}
+.hero p{margin-top:12px;max-width:370px;color:var(--dim);font-size:16px}
+.repo{min-width:0}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.actions a{font-size:14px;color:var(--accent);font-weight:600;line-height:2}
+.address input{font-size:clamp(11px,1.14vw,13px)}
+@media(max-width:720px){.address input[type=url]{font-size:clamp(10px,2.6vw,13px)}}
+label,.title{font-size:14px;font-weight:600}
+.address{margin-top:9px;gap:6px;padding:7px;background:#fff;border-radius:14px;border:1px solid #d8d9e0;box-shadow:0 2px 5px #10122306,0 1px 2px #10122306}
+.address:focus-within{box-shadow:0 0 0 3px #6459fd25}
+input{appearance:none;flex:1;min-width:0;background:transparent;border:none;padding:6px 8px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#353840;letter-spacing:-.04em}
+button{background:#1c1d22;border:none;justify-content:center;min-width:110px;color:#fff;line-height:1.3;font-family:inherit;font-size:14px;font-weight:560;gap:7px;border-radius:9px;padding:13px}
+button:hover{background:#393944}
+button.done{background:#147650}
+#feedback{font-size:13px;color:var(--dim)}
+.title{border-top:1px solid var(--line);padding:24px 0 18px;font-size:17px;letter-spacing:-.03em}
+.count{display:inline-block;border-radius:6px;background:#ececf0;color:#53545c;padding:1px 7px;margin-left:6px;font-size:13px;vertical-align:2px}
+.owner{font-size:13px;color:var(--dim);font-weight:450;letter-spacing:normal}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+article{border-radius:18px;background:#fff;box-shadow:0 0 0 1px #12142112,0 3px 6px #12142105;overflow:hidden}
+.body{padding:24px 26px 19px}
+.heading{gap:10px}
+.heading:before{content:"";width:38px;height:38px;flex:none;border-radius:11px;background:radial-gradient(circle at 50% 13%,#666675 4%,transparent 5%),radial-gradient(ellipse 13px 12px at 50% 3%,#19191f 84%,transparent 91%),linear-gradient(140deg,#989bff,#d6c8ff 60%,#ffdeeb);box-shadow:inset 0 0 0 1px #14142c0a}
+h2{font-size:23px;font-weight:630;letter-spacing:-.035em}
+.version{border:1px solid var(--line);color:var(--dim);border-radius:6px;padding:1px 6px;font:12px/1.5 ui-monospace,monospace}
+.body p{color:var(--dim);font-size:15px;margin:7px 0 20px;min-height:3em}
+.links{padding-top:15px;border-top:1px solid #eeeef0;align-items:baseline;font-weight:540;font-size:14px;gap:7px}
+.links a{white-space:nowrap;color:var(--dim)}
+summary{list-style:none;line-height:28px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-3px) rotate(45deg);margin-left:9px}
+details[open] summary:after{transform:rotate(225deg)}
+ul{overflow-wrap:anywhere;padding:0;margin:10px 0 0;list-style:none;color:var(--dim);font-size:13px;font-weight:400}
+li+li{margin-top:10px}
+footer{margin-top:46px;margin-bottom:36px;font-size:13px;color:var(--dim);gap:14px;flex-wrap:wrap}
+.grid article:only-child{grid-column:1/-1}
+@media(min-width:861px){.grid article:only-child .body{padding:27px 30px 22px}.grid article:only-child .body p{max-width:72ch;margin:12px 0 23px;min-height:0}}
+@media(max-width:940px){.hero{grid-template-columns:1fr;gap:24px;padding:34px 0}.hero p{max-width:none}.grid{gap:18px}.body{padding:18px}}
+@media(max-width:720px){header,main,footer{max-width:570px;padding-inline:20px}header{height:68px}nav{gap:14px;font-size:13px}.brand{font-size:16px;gap:7px}.grid{grid-template-columns:1fr}.hero{padding:30px 0}.hero p{font-size:15px}.owner{display:none}input{font-size:13px;padding-left:4px}button{min-width:84px;padding:12px 9px}.address{flex-wrap:wrap}.address input{flex-basis:100%;font-size:clamp(11px,3.14vw,14px)}button{width:100%}.links{font-size:13px}footer{margin-top:30px}}
+@media(max-width:410px){nav a:first-child{display:none}}
+@media(pointer:fine){html{overscroll-behavior:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to plugins</a>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true"></span>NotchEngine</div>
+  <nav aria-label="Resources"><a href="https://github.com/NotchEngine/plugin-sdk">Plugin SDK</a><a href="{{origin}}">GitHub ↗</a></nav>
+</header>
+<main id="main">
+  <section class="hero" aria-label="Install plugins">
+    <div><h1>Plugin library</h1><p>Add this repository to NotchEngine, or paste the URL in <b>Settings → Plugins → Add&nbsp;Repository</b>.</p></div>
+    <div class="repo">
+      <div class="actions"><label for="url">Repository URL</label><a href="notchengine://add-repository?url={{encodedList}}">Add to NotchEngine ↗</a></div>
+      <div class="address">
+        <input id="url" name="repository" type="url" autocomplete="off" spellcheck="false" readonly value="{{list}}">
+        <button id="copy" type="button" aria-live="polite"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M12 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/></svg><span>Copy URL</span></button>
+      </div>
+      <div id="feedback" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="title"><div>Available plugins <span class="count">{{count}}</span></div><span class="owner">Published by {{owner}}</span></div>
+  <div class="grid">{{cards}}</div>
+</main>
+<footer><span>NotchEngine for macOS</span><a href="https://github.com/NotchEngine/plugin-sdk/blob/main/docs/guide.md#publish-a-repository">Create a plugin repository ↗</a></footer>
+<script>
+const field = document.querySelector("#url")
+const copy = document.querySelector("#copy")
+const feedback = document.querySelector("#feedback")
+let reset
+field.addEventListener("click", () => field.select())
+copy.addEventListener("click", async () => {
+  clearTimeout(reset)
+  try {
+    await navigator.clipboard.writeText(field.value)
+    copy.querySelector("span").textContent = "Copied"
+    copy.classList.add("done")
+    feedback.textContent = ""
+  } catch {
+    field.focus()
+    field.select()
+    feedback.textContent = "Copy the selected URL with your keyboard."
+  }
+  reset = setTimeout(() => {
+    copy.querySelector("span").textContent = "Copy URL"
+    copy.classList.remove("done")
+    feedback.textContent = ""
+  }, 2500)
+})
+</script>
+</body>
+</html>
