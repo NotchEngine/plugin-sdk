@@ -24,6 +24,8 @@ The app starts a fresh QuickJS-NG heap per call. It supplies no DOM, Node, files
 
 See [the types](../src/api.ts) and [official examples](https://github.com/NotchEngine/plugins). A page can contain up to three uniquely identified rows with at most two meters each. Row IDs and actions use up to 64 lowercase ASCII letters, digits, periods or hyphens, beginning with a letter or digit. Use plain text. UTF-8 byte limits are 64 for titles, 128 for details, notes and empty states, and 32 for meter labels. Meter values range from zero through one. Reset times use Unix seconds.
 
+Set a row's `indicator` to `active`, `waiting`, `idle` or `off`. Use `waiting` when someone needs to respond. The host draws a steady orange dot. Include the reason in the localized `detail` so the status is clear without color.
+
 Selecting a row with an action puts its action ID in the next snapshot's `selection`. Selecting the same action clears it. Selection is local to the current visit. Actions never invoke system commands.
 
 ## Settings
@@ -117,7 +119,29 @@ Official integrations can use an [input catalog](../src/api.ts). Declare `source
 
 Export a pure `render` from `inputs/<id>.ts` for each plan. The SDK discovers these modules by ID and tests them with `transform-fixtures.json`. Add a plan and its module to extend the menu. See the [example catalog](https://github.com/NotchEngine/plugins/blob/main/agents/inputs.json). The app registers privileged operations only from signed official packages shipped with it. Adding an operation requires a reviewed bundled plan.
 
-Only approved projections reach the isolated transform. Values are scalar strings. Private text stays in the app, which resolves the opaque title reference for the matching row. Page code receives the transform's output via `sources`. It may set `loadingMeters` on any row while data is pending.
+Only approved projections reach the isolated transform. Projected fields are strings. A line stream can also include a bounded history. Private text stays in the app, which resolves the opaque title reference for the matching row. Page code receives the transform's output via `sources`. It may set `loadingMeters` on any row while data is pending.
+
+### Array counts and log history
+
+Use `counts` to map output names to array paths. For example, `"counts": {"size": "items"}` exposes the array length as a decimal string. An empty array gives `"0"`. A missing or non-array value omits the field. Array elements stay private.
+
+One column in a `lines` file can request a `history`. Each match on that column starts a new interval. Within the interval, the first matching history selector projects each complete line. The host sends the latest 1–32 selected entries in chronological order, subject to its input budget, and omits an empty history.
+
+```json
+{
+  "match": {"kind": ["batch"]},
+  "fields": {"batch": "number"},
+  "history": {
+    "limit": 16,
+    "reference": "itemId",
+    "columns": [
+      {"match": {"kind": ["add", "remove"]}, "fields": {"action": "kind"}}
+    ]
+  }
+}
+```
+
+With the optional `reference` path, equal scalar keys receive the same opaque `reference` within one history. References can change across snapshots. The original keys stay in the host. History selectors can project scalar fields and counts. They cannot expand lists, request titles or nest histories.
 
 ## Publish from GitHub
 

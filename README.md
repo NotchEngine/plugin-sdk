@@ -9,7 +9,7 @@ npm test
 npm run dev
 ```
 
-The command creates a project and installs its dependencies. Pass `--skip-install` to generate only the files. A nonempty directory is never overwritten. To pin the generator, use `npx github:NotchEngine/plugin-sdk#v1.0.0 my-plugin`.
+The command creates a project and installs its dependencies. Pass `--skip-install` to generate only the files. A nonempty directory is never overwritten. To pin the generator, use `npx github:NotchEngine/plugin-sdk#v1.1.0 my-plugin`.
 
 Edit `main.ts`, declare permissions and settings in `manifest.json`, and update `fixtures.json` to test your page locally. Replace the example publisher and numeric GitHub IDs before signing. Run previews only for code you trust.
 

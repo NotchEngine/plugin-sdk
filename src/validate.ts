@@ -1,9 +1,17 @@
-import { type Manifest, type Page } from "./api.js"
+import { type Manifest, type Page, type Projection } from "./api.js"
 import assert from "node:assert/strict"
 
 const short = (s: unknown, max: number) => typeof s === "string" && s.trim() && Buffer.byteLength(s) <= max && !/[\p{Cc}\p{Cf}]/u.test(s)
 const identifier = (s: unknown) => typeof s === "string" && /^[a-z0-9][a-z0-9.-]{0,63}$/.test(s)
 const integer = (n: number) => Number.isSafeInteger(n) && n > 0
+
+function validateCounts(column: Projection) {
+  if (column.counts === undefined) return
+  assert(column.counts && typeof column.counts === "object" && !Array.isArray(column.counts))
+  for (const [name, path] of Object.entries(column.counts)) {
+    assert(short(name, 64) && short(path, 256) && !Object.hasOwn(column.fields, name))
+  }
+}
 
 export function validateManifest(m: Manifest, official = false) {
   assert.equal(m.api, 1)
@@ -31,10 +39,28 @@ export function validateManifest(m: Manifest, official = false) {
       adapters.add(path)
       assert(["json", "directory", "lines", "index", "loopback"].includes(f.format))
       assert(f.columns.length > 0 && f.columns.length <= 8)
+      f.columns.forEach(validateCounts)
+      const histories = f.columns.flatMap(c => c.history === undefined ? [] : [c.history])
+      if (histories.length) {
+        assert(f.format === "lines" && histories.length === 1)
+        const history = histories[0]!
+        assert(history && integer(history.limit) && history.limit <= 32)
+        if (history.reference !== undefined) assert(short(history.reference, 256))
+        assert(Array.isArray(history.columns) && history.columns.length > 0 && history.columns.length <= 8)
+        for (const item of history.columns) {
+          assert(item.history === undefined && item.title === undefined && item.basename === undefined)
+          assert(item.each === undefined && item.items === undefined)
+          validateCounts(item)
+        }
+      }
       if (f.format === "loopback") assert(f.pid && f.activityOnly && f.endpoint && /^\/[a-zA-Z0-9_./-]+$/.test(f.endpoint.path))
       if (f.days !== undefined) assert(integer(f.days) && f.days <= 14)
     }
     if (p.service) {
+      for (const column of p.service.columns) {
+        assert(column.history === undefined)
+        validateCounts(column)
+      }
       assert(inputs.services?.includes(p.id) && short(p.service.label, 96))
       assert(p.service.interval >= 60 && p.service.interval <= 3600 && p.service.columns.length)
       assert(p.service.arguments.length <= 32 && p.service.arguments.every(a => typeof a === "string" && a.length < 256 && !a.includes("\0")))
@@ -183,7 +209,7 @@ export function validatePage(page: Page) {
     assert(identifier(row.id) && short(row.title, 64))
     for (const text of [row.detail, row.note]) if (text !== undefined) assert(short(text, 128))
     if (row.action !== undefined) assert(identifier(row.action))
-    if (row.indicator !== undefined) assert(["active", "idle", "off"].includes(row.indicator))
+    if (row.indicator !== undefined) assert(["active", "waiting", "idle", "off"].includes(row.indicator))
     if (row.titleSlot !== undefined) {
       assert(row.id === row.titleSlot && row.id !== "power")
     }

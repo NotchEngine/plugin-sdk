@@ -7,6 +7,10 @@ export interface Projection {
   items?: string
   title?: string
   basename?: string
+  /** Project array sizes without projecting elements. */
+  counts?: Record<string, string>
+  /** Collect up to 32 records following the most recent match in a line stream. */
+  history?: { limit: number, reference?: string, columns: Projection[] }
 }
 
 export interface FileInput {
@@ -37,8 +41,10 @@ export interface InputPlan {
   }
 }
 
-/** Only projected scalars reach the isolated transform. Private text stays native. */
-export type InputRecord = Readonly<Record<string, string>>
+/** Only projected fields and optional history reach the transform. Private text stays native. */
+export type InputRecord = Readonly<Record<string, string>> & {
+  readonly history?: readonly Readonly<Record<string, string>>[]
+}
 export interface InputSample {
   id: string
   running?: boolean
@@ -140,7 +146,7 @@ export interface Row {
   id: string
   title: string
   detail?: string
-  indicator?: "active" | "idle" | "off"
+  indicator?: "active" | "waiting" | "idle" | "off"
   /** Only the native renderer can resolve this slot on a matching source row. */
   titleSlot?: string
   loadingMeters?: boolean

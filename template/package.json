@@ -9,6 +9,6 @@
     "pack": "notch-plugin pack ."
   },
   "devDependencies": {
-    "@notchengine/plugin-sdk": "https://raw.githubusercontent.com/NotchEngine/plugin-sdk/v1.0.0/packages/notchengine-plugin-sdk-1.0.0.tgz"
+    "@notchengine/plugin-sdk": "https://raw.githubusercontent.com/NotchEngine/plugin-sdk/v1.1.0/packages/notchengine-plugin-sdk-1.1.0.tgz"
   }
 }

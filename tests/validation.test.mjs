@@ -178,3 +178,30 @@ test("ordinary plugins can select bound folders without privileged plans", () =>
   assert.throws(() => resolveSettings(m, {shown: [], totals: true}))
   assert.throws(() => validateManifest({...m, api: 2}))
 })
+
+test("bounded line history and waiting indicators", () => {
+  validatePage({rows: [{id: "sensor", title: "Sensor", indicator: "waiting"}]})
+  assert.throws(() => validatePage({rows: [{id: "sensor", title: "Sensor", indicator: "unknown"}]}))
+  const m = JSON.parse(readFileSync("template/manifest.json"))
+  m.id = "com.boar.notch.test"
+  m.permissions = {files: ["~/.sensor/data"]}
+  const history = {limit: 3, reference: "key", columns: [{fields: {amount: "value"}}]}
+  const file = {id: "data", path: "data", format: "lines", columns: [{fields: {batch: "batch"}, history}]}
+  m.inputs = [{id: "sensor", name: "Sensor", directory: "~/.sensor", executable: "sensor",
+    processes: [{name: "sensor"}], files: [file]}]
+  validateManifest(m, true)
+  for (const limit of [0, 33]) {
+    history.limit = limit
+    assert.throws(() => validateManifest(m, true))
+  }
+  history.limit = 1
+  const column = history.columns[0]
+  for (const invalid of [{history: {}}, {each: "groups"}, {title: "name"}, {counts: {size: 1}}, {counts: {amount: "items"}}]) {
+    history.columns[0] = {...column, ...invalid}
+    assert.throws(() => validateManifest(m, true))
+  }
+  history.columns[0] = {...column, counts: {size: "items"}}
+  validateManifest(m, true)
+  file.format = "json"
+  assert.throws(() => validateManifest(m, true))
+})
