@@ -1,0 +1,42 @@
+{
+  "name": "@notchengine/plugin-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript tools for native NotchEngine pages",
+  "repository": "github:NotchEngine/plugin-sdk",
+  "exports": {
+    ".": {
+      "types": "./dist/api.d.ts",
+      "import": "./dist/api.js"
+    }
+  },
+  "types": "./dist/api.d.ts",
+  "bin": {
+    "notch-plugin": "dist/cli.js",
+    "notch-repository": "dist/repository.js",
+    "plugin-sdk": "dist/create.js"
+  },
+  "files": [
+    "dist/",
+    "site.html",
+    "template/",
+    "docs/guide.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "typescript": "7.1.2",
+    "esbuild": "0.28.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

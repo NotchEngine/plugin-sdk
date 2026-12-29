@@ -1,0 +1,79 @@
+[
+  {
+    "input": {
+      "sources": []
+    },
+    "rows": 0
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "power",
+          "name": "Power"
+        }
+      ],
+      "settings": {
+        "show-battery": false
+      }
+    },
+    "rows": 0
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "power",
+          "name": "Power"
+        }
+      ]
+    },
+    "rows": 1
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "power",
+          "name": "Power",
+          "battery": {
+            "isOnExternalPower": true,
+            "batteryLevel": 0.67
+          }
+        }
+      ]
+    },
+    "rows": 1,
+    "expected": {
+      "rows": [
+        {
+          "id": "power",
+          "title": "Power",
+          "detail": "Plugged in",
+          "meters": [
+            {
+              "label": "Charge",
+              "used": 0.67,
+              "tone": "normal"
+            }
+          ]
+        }
+      ],
+      "empty": "No sources available"
+    }
+  },
+  {
+    "input": {
+      "sources": [
+        {
+          "id": "power",
+          "name": "Power",
+          "battery": {
+            "isOnExternalPower": true
+          }
+        }
+      ]
+    },
+    "rows": 1
+  }
+]

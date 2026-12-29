@@ -1,0 +1,14 @@
+{
+  "name": "my-notch-plugin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "notch-plugin check .",
+    "test": "notch-plugin test .",
+    "dev": "notch-plugin dev .",
+    "pack": "notch-plugin pack ."
+  },
+  "devDependencies": {
+    "@notchengine/plugin-sdk": "https://raw.githubusercontent.com/NotchEngine/plugin-sdk/v1.0.0/packages/notchengine-plugin-sdk-1.0.0.tgz"
+  }
+}
